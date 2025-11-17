@@ -1,5 +1,6 @@
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/app/providers/ThemeProvider";
 import "./globals.css";
+import QueryProvider from "./providers/QueryProvider";
 
 
 export default function RootLayout({
@@ -10,14 +11,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <QueryProvider>
+            {children}
+          </QueryProvider>
         </ThemeProvider>
+
       </body>
     </html>
   );
