@@ -1,4 +1,5 @@
-import SearchSymbol from "../_components/SearchSymbol";
+import { searchCoins } from "@/lib/actions/gecko.actions";
+import SearchCommand from "../_components/SearchCommand";
 
 interface TradePageProps {
     params: Promise<{ symbol: string }>
@@ -6,12 +7,12 @@ interface TradePageProps {
 
 export default async function TradePage({ params }: TradePageProps) {
     const { symbol } = await params;
-
+    const initialCoins = await searchCoins();
     return (
         <div>
             <div>{symbol}</div>
 
-            <SearchSymbol />
+            <SearchCommand initial={initialCoins} />
 
         </div>
 
