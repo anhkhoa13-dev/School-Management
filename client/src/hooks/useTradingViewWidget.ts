@@ -9,7 +9,11 @@ const useTradingViewWidget = (src: string, config: Record<string, unknown>, heig
         if (!containerRef.current) return;
         if (containerRef.current.dataset.loaded) return;
 
-        containerRef.current.innerHTML = `<div class="tradingview-widget-container__widget" style="width: 100%; height: ${height}px;"></div>`;
+        const isAutoSize = config.autoSize === true;
+
+        const styleHeight = isAutoSize ? "100%" : `${height}px`;
+
+        containerRef.current.innerHTML = `<div class="tradingview-widget-container__widget" style="width: 100%; height: ${styleHeight};"></div>`;
 
         const script = document.createElement("script");
         script.src = src;

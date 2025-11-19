@@ -34,7 +34,6 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
     const isSearchMode = !!searchTerm.trim();
     const displayList = isSearchMode ? cryptos : initial.slice(0, 10);
 
-    // CMD + K shortcut
     useEffect(() => {
         const handler = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -54,7 +53,6 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
         setShortcut(isMac ? "⌘ + K" : "Ctrl + K");
     }, []);
 
-    // Debounced search
     const handleSearch = useDebouncedCallback(async (value: string) => {
         const trimmed = value.trim();
         if (!trimmed) {
@@ -81,8 +79,8 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
     };
 
     return (
-        <>
-            {/* NÚT SEARCH */}
+        <div>
+            {/* SEARCH BUTTON */}
             <button
                 onClick={() => setOpen(true)}
                 className="flex items-center gap-2 rounded-lg px-3 py-2 bg-muted hover:bg-muted/70 transition w-[260px]"
@@ -97,7 +95,6 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
             {/* COMMAND DIALOG */}
             <CommandDialog open={open} onOpenChange={setOpen}>
                 <Command>
-
                     {/* INPUT */}
                     <CommandInput
                         placeholder="Search cryptos ..."
@@ -113,7 +110,6 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
                         {!loading && (
                             <CommandEmpty>No results found.</CommandEmpty>
                         )}
-
                         <CommandGroup heading="Cryptocurrencies">
 
                             {/* Loading state */}
@@ -152,12 +148,9 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
                                     </CommandItem>
                                 ))}
                         </CommandGroup>
-
-                        <CommandSeparator />
-
                     </CommandList>
                 </Command>
             </CommandDialog>
-        </>
+        </div>
     );
 }
