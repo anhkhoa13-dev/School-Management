@@ -5,14 +5,12 @@ import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@/lib/utils"
 
-// 1. Tạo Context để quản lý Variant
 type TabsVariant = "default" | "underline"
 
 const TabsContext = React.createContext<{ variant: TabsVariant }>({
   variant: "default",
 })
 
-// 2. Cập nhật component Tabs (Cha)
 interface TabsProps extends React.ComponentProps<typeof TabsPrimitive.Root> {
   variant?: TabsVariant
 }
@@ -29,7 +27,6 @@ function Tabs({ className, variant = "default", ...props }: TabsProps) {
   )
 }
 
-// 3. Cập nhật TabsList
 function TabsList({
   className,
   ...props
@@ -56,7 +53,6 @@ function TabsList({
   )
 }
 
-// 4. Cập nhật TabsTrigger
 function TabsTrigger({
   className,
   ...props
@@ -67,7 +63,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        // Base Styles (Chung cho cả 2)
+        // Base Styles
         "inline-flex items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 
         // === DEFAULT STYLE (Pill shape) ===

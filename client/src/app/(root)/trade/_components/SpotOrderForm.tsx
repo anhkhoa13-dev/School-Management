@@ -151,7 +151,7 @@ const OrderInputSection = ({
                             Take Profit
                         </div>
                         <Input
-                            className="h-10 pr-5 text-right font-mono text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            className="h-10 pr-15 text-right font-mono text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             placeholder="TP Limit"
                             value={tpVal}
                             onChange={(e) => setTpVal(e.target.value)}
@@ -168,7 +168,7 @@ const OrderInputSection = ({
                             Stop Loss
                         </div>
                         <Input
-                            className="h-10 pr-5 text-right font-mono text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            className="h-10 pr-15 text-right font-mono text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             placeholder="SL Limit"
                             value={slVal}
                             onChange={(e) => setSlVal(e.target.value)}
@@ -199,7 +199,7 @@ const OrderInputSection = ({
                     {isBuy ? "Buy" : "Sell"} {symbol}
                 </Button>
             ) : (
-                <Button className="w-full font-bold text-base h-10 mt-2 bg-secondary text-muted-foreground hover:bg-secondary/80">
+                <Button className={cn("w-full font-bold text-base h-10 mt-2 text-white transition-all hover:brightness-110", btnColor)}>
                     Log In
                 </Button>
             )}
@@ -211,10 +211,10 @@ interface SpotOrderFormProps {
     symbol: string;
     currency: string;
     price: number;
-    isLoggedIn?: boolean;
+    isLoggedIn: boolean;
 }
 
-export default function SpotOrderForm({ symbol = "ZEC", currency = "USDT", price = 601.86, isLoggedIn = true }: SpotOrderFormProps) {
+export default function SpotOrderForm({ symbol = "ZEC", currency = "USDT", price = 601.86, isLoggedIn }: SpotOrderFormProps) {
     const [activeTab, setActiveTab] = useState<string>("buy");
     const [orderType, setOrderType] = useState<"limit" | "market">("limit");
 
@@ -229,7 +229,7 @@ export default function SpotOrderForm({ symbol = "ZEC", currency = "USDT", price
                 className="w-full mb-4"
                 variant="underline"
             >
-                <TabsList className="bg-transparent border-b-0 gap-6">
+                <TabsList className=" border-b-0 gap-6">
                     <TabsTrigger value="limit" className="px-0 py-2 font-bold text-muted-foreground">Limit</TabsTrigger>
                     <TabsTrigger value="market" className="px-0 py-2 font-bold text-muted-foreground">Market</TabsTrigger>
                 </TabsList>
