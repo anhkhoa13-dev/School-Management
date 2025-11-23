@@ -2,7 +2,6 @@ import { ThemeProvider } from "@/app/providers/ThemeProvider";
 import "./globals.css";
 import QueryProvider from "./providers/QueryProvider";
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -11,7 +10,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -22,7 +20,6 @@ export default function RootLayout({
             {children}
           </QueryProvider>
         </ThemeProvider>
-
       </body>
     </html>
   );

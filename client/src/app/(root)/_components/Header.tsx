@@ -6,24 +6,21 @@ import UserDropdown from './UserDropdown'
 
 export default function Header() {
     return (
-        <header className="sticky top-0 ">
+        <header className="">
             <div className="container mx-auto flex items-center justify-between">
                 <Link href="/">
                     <Image
                         src="/assets/logo.svg"
                         alt={"TradeX logo"}
-                        width={140}
-                        height={32}
-                        className="h-20 w-auto cursor-pointer"
+                        width={120}
+                        height={120}
                         loading="eager" />
-
                 </Link>
-                <nav className="hidden sm:block">
+                <div className="hidden sm:block">
                     <NavItems />
-                </nav>
+                </div>
 
                 <UserDropdown />
-
             </div>
         </header>
     )

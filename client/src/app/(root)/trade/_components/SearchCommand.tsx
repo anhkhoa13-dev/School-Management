@@ -15,12 +15,15 @@ import {
     CommandEmpty,
     CommandGroup,
     CommandItem,
-    CommandSeparator,
 } from "@/components/ui/command";
+import { Spinner } from "@/components/ui/spinner";
+import Image from "next/image";
 
 interface SearchCommandProps {
     initial: Crypto[];
 }
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export default function SearchCommand({ initial }: SearchCommandProps) {
     const router = useRouter();
@@ -61,7 +64,11 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
         }
 
         setLoading(true);
+
+
+
         try {
+            await sleep(5000);
             const results = await searchCoins(trimmed);
             setCryptos(results);
         } catch {
@@ -94,62 +101,60 @@ export default function SearchCommand({ initial }: SearchCommandProps) {
 
             {/* COMMAND DIALOG */}
             <CommandDialog open={open} onOpenChange={setOpen}>
-                <Command>
-                    {/* INPUT */}
-                    <CommandInput
-                        placeholder="Search cryptos ..."
-                        value={searchTerm}
-                        onValueChange={(v) => {
-                            setSearchTerm(v);
-                            handleSearch(v);
-                        }}
-                    />
+                {/* INPUT */}
+                <CommandInput
+                    placeholder="Search cryptos ..."
+                    value={searchTerm}
+                    onValueChange={(v) => {
+                        setSearchTerm(v);
+                        handleSearch(v);
+                    }}
+                />
 
-                    {/* LIST */}
-                    <CommandList>
-                        {!loading && (
-                            <CommandEmpty>No results found.</CommandEmpty>
-                        )}
-                        <CommandGroup heading="Cryptocurrencies">
+                {/* LIST */}
+                <CommandList>
+                    {!loading ? (
+                        <CommandEmpty>No results found.</CommandEmpty>
+                    ) : (
+                        <CommandEmpty>
+                            <div className="flex justify-center items-center">
+                                <Spinner />
+                            </div>
+                        </CommandEmpty>
+                    )}
+                    <CommandGroup heading="Cryptocurrencies">
+                        {!loading &&
+                            displayList.map((coin) => (
+                                <CommandItem
+                                    key={coin.id}
+                                    value={coin.name}
+                                    onSelect={() => handleSelectCrypto(coin)}
+                                    className="flex items-center gap-3 cursor-pointer"
+                                >
+                                    <Image
+                                        src={coin.image}
+                                        className="w-6 h-6 rounded-full"
+                                        alt={coin.name}
+                                        width={32}
+                                        height={32}
+                                    />
 
-                            {/* Loading state */}
-                            {loading && (
-                                <div className="p-3 text-sm text-muted-foreground">
-                                    Searching...
-                                </div>
-                            )}
+                                    <div className="flex flex-col">
+                                        <span>{coin.name}</span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {coin.symbol.toUpperCase()}
+                                        </span>
+                                    </div>
 
-                            {!loading &&
-                                displayList.map((coin) => (
-                                    <CommandItem
-                                        key={coin.id}
-                                        value={coin.name}
-                                        onSelect={() => handleSelectCrypto(coin)}
-                                        className="flex items-center gap-3 cursor-pointer"
-                                    >
-                                        <img
-                                            src={coin.image}
-                                            className="w-6 h-6 rounded-full"
-                                            alt={coin.name}
-                                        />
-
-                                        <div className="flex flex-col">
-                                            <span>{coin.name}</span>
-                                            <span className="text-xs text-muted-foreground">
-                                                {coin.symbol.toUpperCase()}
-                                            </span>
-                                        </div>
-
-                                        {coin.market_cap_rank && (
-                                            <span className="text-xs ml-auto text-muted-foreground">
-                                                #{coin.market_cap_rank}
-                                            </span>
-                                        )}
-                                    </CommandItem>
-                                ))}
-                        </CommandGroup>
-                    </CommandList>
-                </Command>
+                                    {coin.market_cap_rank && (
+                                        <span className="text-xs ml-auto text-muted-foreground">
+                                            #{coin.market_cap_rank}
+                                        </span>
+                                    )}
+                                </CommandItem>
+                            ))}
+                    </CommandGroup>
+                </CommandList>
             </CommandDialog>
         </div>
     );

@@ -1,7 +1,6 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -19,8 +18,7 @@ export default function UserDropDown() {
     const router = useRouter()
 
     const handleSignOut = async () => {
-        //TODO: Add logic logout
-        router.push("/sign-in")
+        router.push("/login")
     }
 
     const dummy_user = {
@@ -30,62 +28,51 @@ export default function UserDropDown() {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button
-                    variant="ghost"
-                    className="flex items-center cursor-pointer hover:bg-transparent hover:text-inherit"
-                >
+            <DropdownMenuTrigger className="flex items-center gap-3 relative rounded-full cursor-pointer">
+                <Avatar className="h-8 w-8">
+                    {/* <AvatarImage /> */}
+                    <AvatarFallback className="text-sm font-semibold" >
+                        {dummy_user.name[0]}
+                    </AvatarFallback>
+                </Avatar>
+
+                <span className="hidden md:block absolute right-10 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground whitespace-nowrap">
+                    {dummy_user.name}
+                </span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={10}>
+                <DropdownMenuLabel className="flex items-center gap-3">
                     <Avatar className="h-8 w-8">
                         {/* <AvatarImage /> */}
-                        <AvatarFallback className="text-sm font-bold" >
+                        <AvatarFallback >
                             {dummy_user.name[0]}
                         </AvatarFallback>
                     </Avatar>
-                    <div className="hidden md:flex flex-col items-start">
-                        <span className="text-base font-medium text-gray-400">
+                    <div className="flex flex-col">
+                        <span className="text-base font-medium text-primary">
                             {dummy_user.name}
                         </span>
-                    </div>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-                <DropdownMenuLabel>
-                    <div className="flex relative items-center gap-3 py-2">
-                        <Avatar className="h-8 w-8">
-                            {/* <AvatarImage /> */}
-                            <AvatarFallback className="text-sm font-bold" >
-                                {dummy_user.name[0]}
-                            </AvatarFallback>
-                        </Avatar>
-                        <div className="flex flex-col">
-                            <span className="text-base font-medium text-gray-400">
-                                {dummy_user.name}
-                            </span>
-                            <span className="text-sm text-gray-500">
-                                {dummy_user.email}
-                            </span>
-                        </div>
+                        <span className="text-sm text-muted-foreground">
+                            {dummy_user.email}
+                        </span>
                     </div>
                 </DropdownMenuLabel>
+
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                    className="text-md font-medium cursor-pointer"
-                    asChild
-                >
+
+                <DropdownMenuItem asChild>
                     <Link href="/profile">Profile</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                    className="text-md font-medium cursor-pointer"
-                    asChild
-                >
+
+                <DropdownMenuItem asChild>
                     <Link href="/dashboard">Dashboard</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                    onClick={handleSignOut}
-                    className="text-md font-medium cursor-pointer">
-                    <LogOut className="h-4 w-4 mr-2 " />
+
+                <DropdownMenuItem onClick={handleSignOut} variant="destructive">
+                    <LogOut />
                     <span>Logout</span>
                 </DropdownMenuItem>
+
             </DropdownMenuContent>
         </DropdownMenu >
     )
